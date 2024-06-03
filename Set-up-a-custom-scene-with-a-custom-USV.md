@@ -119,6 +119,8 @@ https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ce1248c6-d23c-4cda-9
 
 
 Voila! Our custom USV floats!
-
+You might need to play with the mass, drag and center of gravity parameters to achieve an acceptable result.
+For this model, I ended up with the following rigidbody parameters:
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/788d9186-b1f5-45fd-983e-51270d0125d4)
 
 
