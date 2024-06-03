@@ -24,7 +24,9 @@ The simulator has been tested on Windows 11 (with Robostack or Docker), MacOS So
 
 ## Tutorials
 [Getting Started](https://github.com/edvart-ros/unity_asv_sim/wiki/Getting-Started)
+
 [Familiarize with Unity in the minimal demo scene](https://github.com/edvart-ros/unity_asv_sim/wiki/Familiarize-with-Unity-in-the-minimal-demo-scene)
+
 [Set up and validate ROS connection](https://github.com/edvart-ros/unity_asv_sim/wiki/Set-up-and-validate-ROS-connection)
 
 ## Demonstration
