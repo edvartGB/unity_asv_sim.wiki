@@ -49,9 +49,30 @@ Clearly, the orientation of the mesh is not what we expect. The Transform of the
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ceff81c2-5f6e-4e9d-87a1-7377fd4c0a17)
 
 
-By inspecting the mesh file, we can see that the model consists of 69,332 triangles. This is okay for real-time rendering, but its not something we want to iterate over on the CPU, which handles physics. For this reason, it's a good idea to prepare a secondary, low-resolution physics mesh.
+By inspecting the mesh file, we can see that the model consists of 69 332 vertices. This is okay for real-time rendering, but its not something we want to iterate over on the CPU, which handles physics. For this reason, it's a good idea to prepare a secondary, low-resolution physics mesh.
 
 ### Fixing the mesh orientation and preparing the physics mesh
+To align the orientation of the mesh with the Unity coordinate system convention, we can use [Blender](https://www.blender.org/download/).
 
+After importing your mesh into blender, rotate the object such that it aligns with **Blender's** coordinate convention (X-right, Y-forward, Z-up):
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/2e92a9ef-f41e-4c2a-bbfe-bc03f9d2db99)
 
+This will be our new visual mesh. Export the object, and make sure to set the forward and up axes to Unity's convention (Y-up, Z-forward):
 
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/95c10984-34a6-429a-932d-0408341a9935)
+
+Place your new visual mesh somewhere in the unity project, and assign it to your game object. It should now be correctly aligned with the world axes:
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/6bf59613-ddcd-4cef-87ae-9fc9ecce15aa)
+
+### Preparing the physics mesh
+To calculate submersion and buoyancy, we need a simpler representation of the 3D object. This can also be done in Blender.
+
+For this particular mesh, I chose to first take its [convex hull](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/convex_hull.html):
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/1d3a20b1-33ed-4522-a37f-10e24e5ffeba)
+
+We can then use the [Decimate](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) modifier to further simplify the geometry:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/156cd48e-66c6-4e84-89c0-4e5f31ee647d)
+
+The mesh now consists of 1 553 faces instead of 126 680! Export the mesh and store it in your Unity project. This will be the mesh used for intensive physics calculations.
