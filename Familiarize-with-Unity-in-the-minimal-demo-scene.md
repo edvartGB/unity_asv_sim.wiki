@@ -54,6 +54,7 @@ Try starting the simulator, and changing the mass of the WAM-V to something high
   <em></em>
 </p>
 
+
 The remaining components are custom scripts, written specifically for ASV simulation. `Submersion` and `Buoyancy` are required to make the WAM-V float, and `Ship Controller` enables keyboard controls of the WAM-V.
 
 There are many more scripts set up in this scene, and in the project, and it's a good idea to have a look at what they do. Keep in mind that Unity has rich documentation on game objects, components, scripts and so on, so feel free to check the [docs](https://docs.unity.com/) if something is unclear.
