@@ -109,3 +109,16 @@ To visualize the submersion script, check "Draw Patch" and "Draw Submerged". To 
 https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ea76e2fe-8a1c-4b7e-9035-544b78aac107
 
 As we can see, the submersion script is correctly determining the submerged parts of the vessel geometry, visualized by the green wireframe. The red grid represents the water patch used to approximate the water surface. All credit for this technique to [Jacques Kerner](https://www.gamedeveloper.com/author/jacques-kerner).
+
+
+The final step is to add the Buoyancy component. This is a custom script that uses the result of the Submersion component to compute and apply a buoyancy force to the object. Simply add the buoyancy component, and start the simulation. Make sure to uncheck "Is Kinematic" in the rigidbody component.
+
+
+https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ce1248c6-d23c-4cda-9a08-5424f599231b
+
+
+
+Voila! Our custom USV floats!
+
+
+
