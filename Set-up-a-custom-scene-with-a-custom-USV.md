@@ -1,2 +1,57 @@
 In this tutorial, we walk through the process of setting up a custom ocean scene with a custom USV!
 
+### Create a new scene
+In the project viewer, add a new scene in a directory of your choice:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ea34decc-49b8-4139-933f-9b2bb6c34bca)
+### Add and customize the ocean
+After opening your new scene, add an HDRP ocean in the scene Hierarchy:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/b568dbba-420d-4826-844a-d9910c9398f4)
+
+Your scene should now contain a beautiful, vast ocean:
+
+<p align="center">
+  <img src="https://github.com/edvart-ros/unity_asv_sim/assets/94528774/5f887bf3-b919-4b3c-9163-cff1af88c447" />
+</p>
+
+
+
+Customize the ocean by changing the colors, distant wind speed etc. It's a good idea to turn the distant wind speed down.
+
+Make sure *Script Interactions* is ticked in the object inspector. This is required for the Submersion and Buyoancy scripts to work, which will allow our custom USV to float in the water:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/32efaa7e-35f2-40b2-b55a-a511c61868ed)
+
+Next, add a "Sky and Fog Global Volume" to the scene. This is not required, but is a key feature in the High Definition Rendering Pipeline which allows for fine-tuning of the physically-based visual environment. It also lets u add things like volumetric clouds, fog, bloom and other post-processing. Read more about it [here](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/understand-volumes.html).
+
+In this scene, I added some volumetric clouds and fog:
+<p align="center">
+  <img src="https://github.com/edvart-ros/unity_asv_sim/assets/94528774/adccc935-3393-4afb-bdfc-145cdc0ffb57" />
+</p>
+
+### Add your custom USV model
+It's time to add our custom vehicle. For this section, you need a 3D mesh which represents the geometry of your vessel. The format of this mesh must be one that is supported by Unity, like .dae (Collada), .fbx or .obj. In most cases, meshes can be exported to one of these formats through CAD software or other 3D modelling software like Blender.
+
+#### Setting up the visual mesh
+
+In this case, I'm using a boat mesh from [free3d](https://free3d.com/3d-model/wakeboard-boat-v1--979173.html). Place the mesh file somewhere in your project and create a new Empty game object in the scene hierarchy.
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/c599435b-ccc7-4553-b664-ce0d28366ee9)
+
+
+Next, add a Mesh Filter and a Mesh Renderer component to your custom USV game object. Set the mesh filter Mesh to your custom vehicle mesh and select a suitable material for the Mesh Renderer component. In this case, I am just using a default unity material, but you could create your own custom material in third party modelling software.
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/7e28d9f7-bdbd-4ab1-8377-ead192f99533)
+
+Clearly, the orientation of the mesh is not what we expect. The Transform of the object is set to the world origin, but the mesh is not aligned with the world axes (x-right, y-up, z-forward). This can happen when exporting meshes between software with different conventions. These issues can cause headaches in the future, and there are hacky ways to fix it, like using dummy gameobjects to "undo" the conversion error.
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ceff81c2-5f6e-4e9d-87a1-7377fd4c0a17)
+
+
+By inspecting the mesh file, we can see that the model consists of 69,332 triangles. This is okay for real-time rendering, but its not something we want to iterate over on the CPU, which handles physics. For this reason, it's a good idea to prepare a secondary, low-resolution physics mesh.
+
+### Fixing the mesh orientation and preparing the physics mesh
+
+
+
