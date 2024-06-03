@@ -124,3 +124,6 @@ For this model, I ended up with the following rigidbody parameters:
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/788d9186-b1f5-45fd-983e-51270d0125d4)
 
 
+### What's next?
+
+You should now have a floating vessel which reacts to the ocean state, but it's not quite ready for ASV development. What's missing is a suite of sensors, a propulsion system, and a way to communicate data to and from the simulator (with ROS!).
