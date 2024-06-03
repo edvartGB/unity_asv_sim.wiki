@@ -9,3 +9,4 @@ This wiki page contains documentation and tutorials to help you get started with
 
 [Set up and validate ROS connection](https://github.com/edvart-ros/unity_asv_sim/wiki/Set-up-and-validate-ROS-connection)
 
+[Set up and configure sensors](https://github.com/edvart-ros/unity_asv_sim/wiki/Setting-up-and-configuring-sensors)
