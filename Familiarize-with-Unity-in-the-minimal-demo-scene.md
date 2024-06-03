@@ -1,6 +1,6 @@
 
 ## 5. Familiarize yourself with the Unity environment
-The scene consists of a set of "Game Object" which can be seen in the project hierarchy. Each game object has a "Transform" describing their pose, and "Components" are added to game objects to make them do things. 
+The minimal demo scene consists of a set of "Game Object" which can be seen in the project hierarchy. Each game object has a "Transform" describing their pose, and "Components" are added to game objects to make them do things. 
 You can also use game objects to structure your scene. In this scene, "Boats" is an empty game object which simply groups all the boats in the scene together. Further, the WAM-V vessel has several child objects which makes development and customization more convenient:
 
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/81155646-4244-45c2-9db4-652f86a41cec)
