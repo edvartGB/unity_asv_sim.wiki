@@ -82,12 +82,30 @@ We can then use the [Decimate](https://docs.blender.org/manual/en/latest/modelin
 
 The mesh now consists of 1 553 faces instead of 126 680! Export the mesh and store it in your Unity project. This will be the mesh used for intensive physics calculations.
 
-In Unity, add a mesh collider and assign the custom physics mesh to it. Enable Gizmos to visualize it:
+In Unity, add a mesh collider and assign the custom physics mesh to it. For whatever reason, Unity recognized the mesh as *concave*, not convex. To fix this, we can check the "Convex" checkbox in the Mesh Collider component. Enable Gizmos to visualize it:
 
-![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/92b9f4da-e13b-4c2f-9bcc-ea7f94bd9500)
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/fce02b87-6103-4bbe-b3dc-553ec9032830)
 
 If we now place a Cube with a Rigidbody component above the USV and hit Play, we should see the cube fall and collide with the USV:
 
-Uploading collision.mp4…
+https://github.com/edvart-ros/unity_asv_sim/assets/94528774/1c90d6f8-51e1-4b31-9bdb-254f794af108
 
+This mesh is still quite complex, so unless you need very good collision checking, it's recommended that you create an even simpler mesh (if you even need collisions).
 
+### Enabling physics
+Currently, the USV acts as an immovable object. Let's enable physics by attaching a Rigidbody component to our USV game object! After adding the Rigidbody component, set some reasonable mass value and add some linear and angular damping. Also, check the "Automatic Tensor" box, unless you have informed data about the physical parameters of your custom vessel:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/73b654e9-a66f-4ecd-b9d4-8c9401aa245a)
+
+Hit play, and the vessel should start falling straight down. This is because have not added any components that take water physics into account yet.
+
+Next, add a "Submersion" component. This is a custom script which determines which parts of the mesh are submerged in water based on the ocean state and a given triangle mesh. Assign your water surface to the "Water Surface" parameter and assign your physics mesh to the "Simplified Mesh" parameter .
+The "Patch Size" parameter determines the size of the patch used to approximate the water height around the vessel. This patch will follow the boat, and it's size must be large enough such that the simplified mesh is always contained within it. The USV I'm using here is about 5 meters long, so I choose to set the patch size to 7. The "patch resolution" determines the accuracy of the submersion approximation. Here, i set it to 6, but you can play around with different values. The higher the value, the slower the simulation will run.
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/7693967e-f3b1-49f5-97ab-15a852edfe80)
+
+To visualize the submersion script, check "Draw Patch" and "Draw Submerged". To temporarily stop the boat from falling, disable physics by checking "Is Kinematic" in itsrigidbody component. Also, make sure that "Read/Write" is enabled on your physics mesh. Otherwise, the submersion script wont be able to read the mesh geometry. Start the simulation and make sure Gizmos are enabled.
+
+https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ea76e2fe-8a1c-4b7e-9035-544b78aac107
+
+As we can see, the submersion script is correctly determining the submerged parts of the vessel geometry, visualized by the green wireframe. The red grid represents the water patch used to approximate the water surface. All credit for this technique to [Jacques Kerner](https://www.gamedeveloper.com/author/jacques-kerner).
