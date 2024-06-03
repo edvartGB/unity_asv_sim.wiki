@@ -81,3 +81,13 @@ We can then use the [Decimate](https://docs.blender.org/manual/en/latest/modelin
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/156cd48e-66c6-4e84-89c0-4e5f31ee647d)
 
 The mesh now consists of 1 553 faces instead of 126 680! Export the mesh and store it in your Unity project. This will be the mesh used for intensive physics calculations.
+
+In Unity, add a mesh collider and assign the custom physics mesh to it. Enable Gizmos to visualize it:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/92b9f4da-e13b-4c2f-9bcc-ea7f94bd9500)
+
+If we now place a Cube with a Rigidbody component above the USV and hit Play, we should see the cube fall and collide with the USV:
+
+Uploading collision.mp4…
+
+
