@@ -5,7 +5,9 @@ All sensors discussed in this tutorial publish ROS/ROS 2 messages. It is therefo
 ## IMU Sensor
 The IMU sensor is a simple sensor which publishes [sensor_msgs/Imu](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Imu.html) on a given topic. It simply reads the state of the given rigidbody, converts to ROS coordinates and publishes the data onto a given topic at some desired frequency.
 
-Add the IMU component to your ASV and configure the topic name, frame id and publish rate:
+Add and empty "IMU" game object to your ASV, and assign the IMU component to it. Attaching sensor components to individual child game objects can be useful when you want to match the Unity representation of your ASV with a [URDF](http://wiki.ros.org/urdf) file.
+
+Configure the topic name, frame id and publish rate.
 
 **Note:** This sensor requires that the game object has a Rigidbody component.
 
