@@ -85,7 +85,7 @@ If we now place a Cube with a Rigidbody component above the USV and hit Play, we
 
 https://github.com/edvart-ros/unity_asv_sim/assets/94528774/1c90d6f8-51e1-4b31-9bdb-254f794af108
 
-This mesh is still quite complex, so unless you need very good collision checking, it's recommended that you create an even simpler mesh (if you even need collisions).
+This mesh is still quite complex, so unless you need very good collision checking, it's recommended that you create an even simpler mesh. This mesh will also be used to automatically calculate the inertia tensor of the boat.
 
 ### Enabling physics
 Currently, the USV acts as an immovable object. Let's enable physics by attaching a Rigidbody component to our USV game object! After adding the Rigidbody component, set some reasonable mass value and add some linear and angular damping. Also, check the "Automatic Tensor" box, unless you have informed data about the physical parameters of your custom vessel:
