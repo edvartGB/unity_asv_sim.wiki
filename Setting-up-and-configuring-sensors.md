@@ -75,3 +75,85 @@ Add the "Ros Depth Camera Async" component to your camera game object. Set the "
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/99abdb58-c46f-44da-9745-7f13274a9f20)
 
 Behind the scenes, this script sets up a [Custom Pass Volume](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@10.5/manual/Custom-Pass-Volume-Workflow.html) with a "custom pass" that renders a depth texture from the perspective of the camera into the "color buffer" of the render texture we created. This color buffer is read out from the GPU by the custom script, and published onto the ROS network as [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages.
+
+## Camera Info
+To publish camera info (used for depth clouds, rectification, visualization), add the "Camera Info" component:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/b1eac9f8-96fa-4657-a7ab-31c2d667a893)
+
+This script extracts camera parameters and publishes [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages.
+
+## Visualizing the sensor data in RViz
+We can now visualize the sensor data published by the simulator in RViz. For RViz to correctly interpret the data being published by the simulator, a description of the robot and its links is required. This is usually provided by writing a URDF file and using `robot_state_publisher` to publish the robot description. Read more about how to do this [here](https://docs.ros.org/en/iron/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher.html).
+
+For this simple demonstration, I wrote the following URDF file:
+
+```xml
+<?xml version="1.0" ?>
+<robot name="my-custom-usv">
+  <link name="base_link">
+  </link>
+
+  <link name="imu_link">
+  </link>
+
+  <link name="lidar_link">
+  </link>
+  
+  <link name="camera_link">
+  </link>
+
+  <link name="camera_link_optical_frame">
+  </link>
+
+  <link name="base_footprint">
+  </link>
+
+  <!-- sensor joints -->
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin rpy="0 0 0" xyz="2.3 0 0.6"/>
+  </joint>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin rpy="0 0 0" xyz="0.7 0 0.8"/>
+  </joint>  
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_optical_frame"/>
+    <origin rpy="-1.5708 0 -1.5708" xyz="0 0 0"/>
+  </joint>
+
+
+</robot>
+
+```
+
+It only contains the basic links that we set as our `frame_id`s in our Unity sensor components. I also defined their positions and rotations such that they align with how they are placed in the simulator. This was done by hand, keeping in mind the different coordinate conventions of ROS and Unity. Since we defined our sensor objects as children of the USV object, this conversion is simple. 
+
+For example, the transform of my lidar object in unity is:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/1ef8634e-a8ca-40ba-bfac-c7c39cf4f6d6)
+
+Which corresponds to the following block in the URDF:
+
+```xml
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin rpy="0 0 0" xyz="2.3 0 0.6"/>
+  </joint>
+```
+
+
+
+
