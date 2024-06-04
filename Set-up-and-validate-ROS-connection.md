@@ -10,7 +10,7 @@ After installing the ROS-TCP-Endpoint package (https://github.com/Unity-Technolo
 
     ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=127.0.0.1 -p ROS_TCP_PORT:=10001
 
-Your ROS environment should now be set up to subscribe and publish to the Unity simulator (as long as it is running).
+Your ROS environment should now be set up to subscribe from and publish to the Unity simulator (as long as it is running).
 We recommend that you run this command *before* hitting play in the Unity Editor.
 
 Starting the simulator again in Unity, you should see something like this in your terminal output:
