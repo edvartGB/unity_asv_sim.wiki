@@ -47,11 +47,9 @@ First, add a new empty game object to your USV. This will be the geometric posit
 
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/a3e69f7e-43a8-49d7-9f27-378fa335a899)
 
-As mentioned, we need to configure this camera to render to a RenderTexture. Create a new RenderTexture somewhere in your project. This asset will store the RGB images captured by the sensor camera. For simplicity, we can use the default RenderTexture settings (256x256, 32-bit RGBA):
+As mentioned, we need to configure this camera to render to a RenderTexture. Create a new RenderTexture somewhere in your project. This asset will store the RGB images captured by the sensor camera. Set the Color format to R8G8B8A8_SRGB:
 
-![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/967a34c0-d7ac-4c8c-8897-2c11f0e59f22)
-
-
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/4da4c3ef-b685-4295-a691-0e3e1822ed87)
 
  Cameras in HDRP are highly configurable, so feel free to play around with the settings! Read more about the capabilities of HDRP cameras [here](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/HDRP-Camera.html#PhysicalCamera).
 
@@ -91,25 +89,13 @@ For this simple demonstration, I wrote the following URDF file:
 ```xml
 <?xml version="1.0" ?>
 <robot name="my-custom-usv">
-  <link name="base_link">
-  </link>
 
-  <link name="imu_link">
-  </link>
+  <link name="base_link"/>
+  <link name="imu_link"/>
+  <link name="lidar_link"/>
+  <link name="camera_link"/>
+  <link name="camera_link_optical_frame"/>
 
-  <link name="lidar_link">
-  </link>
-  
-  <link name="camera_link">
-  </link>
-
-  <link name="camera_link_optical_frame">
-  </link>
-
-  <link name="base_footprint">
-  </link>
-
-  <!-- sensor joints -->
   <joint name="imu_joint" type="fixed">
     <parent link="base_link"/>
     <child link="imu_link"/>
@@ -126,16 +112,15 @@ For this simple demonstration, I wrote the following URDF file:
     <parent link="base_link"/>
     <child link="camera_link"/>
     <origin rpy="0 0 0" xyz="0.7 0 0.8"/>
-  </joint>  
+  </joint>
+  
   <joint name="camera_optical_joint" type="fixed">
     <parent link="camera_link"/>
     <child link="camera_link_optical_frame"/>
     <origin rpy="-1.5708 0 -1.5708" xyz="0 0 0"/>
   </joint>
 
-
 </robot>
-
 ```
 
 It only contains the basic links that we set as our `frame_id`s in our Unity sensor components. I also defined their positions and rotations such that they align with how they are placed in the simulator. This was done by hand, keeping in mind the different coordinate conventions of ROS and Unity. Since we defined our sensor objects as children of the USV object, this conversion is simple. 
@@ -154,6 +139,47 @@ Which corresponds to the following block in the URDF:
   </joint>
 ```
 
+Using a simple launch file, we can publish the description of our robot and open RViz2 for visualization:
 
+```python
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    urdf_file_name = 'urdf/my_custom_usv.urdf'
+    urdf = os.path.join(
+        get_package_share_directory('asv_description'),
+        urdf_file_name)
+    with open(urdf, 'r') as infp:
+        robot_desc = infp.read()
+
+    # Common parameters for all nodes
+    common_params = [{'use_sim_time': True, 'robot_description': robot_desc}]
+
+    return LaunchDescription([
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name='robot_state_publisher',
+            output='screen',
+            parameters=common_params,
+            arguments=[urdf]),
+
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            name='rviz2',
+            output='screen',
+            parameters=common_params),
+    ])
+```
+
+Finally, we can add some of our sensor topics in RViz and visualize their output:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/7de39d63-545e-4dfd-81be-5ac5dd92e279)
+
+Here, I visualize the image output of the RGB/D camera sensor, the 3d pointcloud produced by our Lidar sensor, and a 3D colored depth cloud, which combines the depth and RGB output of the camera using the info provided through the camera info topic!
 
 
