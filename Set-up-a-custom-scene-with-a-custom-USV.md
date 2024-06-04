@@ -99,7 +99,7 @@ The "Patch Size" parameter determines the size of the patch used to approximate 
 
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/7693967e-f3b1-49f5-97ab-15a852edfe80)
 
-To visualize the submersion script, check "Draw Patch" and "Draw Submerged". To temporarily stop the boat from falling, disable physics by checking "Is Kinematic" in itsrigidbody component. Also, make sure that "Read/Write" is enabled on your physics mesh. Otherwise, the submersion script wont be able to read the mesh geometry. Start the simulation and make sure Gizmos are enabled.
+To visualize the submersion script, check "Draw Patch" and "Draw Submerged". To temporarily stop the boat from falling, disable physics by checking "Is Kinematic" in its rigidbody component. Also, make sure that "Read/Write" is enabled on your physics mesh. Otherwise, the submersion script wont be able to read the mesh geometry. Start the simulation and make sure Gizmos are enabled.
 
 https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ea76e2fe-8a1c-4b7e-9035-544b78aac107
 
