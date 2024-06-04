@@ -2,6 +2,8 @@ This project comes packaged with a few scripts that simulate common sensors typi
 
 All sensors discussed in this tutorial publish ROS/ROS 2 messages. It is therefore assumed that you have verified your [ROS-Unity connection](https://github.com/edvart-ros/unity_asv_sim/wiki/Set-up-and-validate-ROS-connection). The included Demo scene has pre-configured sensors which you can use as a reference and to validate your ROS-Unity configuration.
 
+Remember that setting `frame_id` names that correspond with the URDF representation of your vehicle is crucial for ROS integration. 
+
 ## IMU Sensor
 The IMU sensor is a simple sensor which publishes [sensor_msgs/Imu](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Imu.html) on a given topic. It simply reads the state of the given rigidbody, converts to ROS coordinates and publishes the data onto a given topic at some desired frequency.
 
@@ -14,9 +16,61 @@ Configure the topic name, frame id and publish rate.
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/8131eb90-84a7-4568-b525-4875a7b17522)
 
 ## Odometry
+The Odometry component is another simple script that publishes the transform of the game object as a [nav_msgs/Odometry](http://docs.ros.org/en/noetic/api/nav_msgs/html/msg/Odometry.html) message. This can be useful when designing controllers or using navigation packages in ROS.
+Add the component to the game object you would like to track.
+
+**Note:** This sensor requires that the game object has a Rigidbody component.
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/bb841205-5875-4050-ae54-f03d9e32d36c)
+
+
 ## 2D/3D LiDAR
+The project supports 2D and 3D LiDAR sensors which publish [sensor_msgs/LaserScan](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/LaserScan.html) and [sensor_msgs/PointCloud2](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html) messages, respectively.
+
+Create a new "lidar" game object as a child to your custom USV object. Place the lidar where you'd like, and assign a "Lidar 2D" component to it. Here, I also added a mesh filter/renderer with a Cube mesh, to represent the physical lidar sensor.The 2D lidar parameters can be modified (FOV, resolution etc.) and the rayscan be drawn by checking the "Draw Rays" checkbox:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/5df4bb9b-df28-4368-b814-4320fbb788d8)
+
+For the LiDAR to actually hit something, place some objects around the vessel. Then, start the simulator, and enable gizmos:
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/ef1e9e65-bdc2-45d7-bf30-6d846469fff7)
+
+
+Disable the 2D LiDAR, and try adding a "Lidar 3D" component. Your lidar game object will now act as a 3D lidar. Again, the rays can be visualized by checking "Draw Rays" and enabling gizmos:
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/fa6590e0-2365-412a-98c9-e138660f785b)
+
+
+
 ## RGB Camera
+The RGB Camera sensor component works by using the built-in [Camera](https://docs.unity3d.com/ScriptReference/Camera.html) component. To read back and publish the data captured by this camera sensor, the camera must be configured to render to a [RenderTexture](https://docs.unity3d.com/ScriptReference/RenderTexture.html). The custom RGB camera sensor component will then read this texture (image) from the GPU and publish it onto the ROS network.
+
+First, add a new empty game object to your USV. This will be the geometric position of the camera sensor. Next add a "Camera" component to the object:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/a3e69f7e-43a8-49d7-9f27-378fa335a899)
+
+As mentioned, we need to configure this camera to render to a RenderTexture. Create a new RenderTexture somewhere in your project. This asset will store the RGB images captured by the sensor camera. For simplicity, we can use the default RenderTexture settings (256x256, 32-bit RGBA):
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/967a34c0-d7ac-4c8c-8897-2c11f0e59f22)
+
+
+
+ Cameras in HDRP are highly configurable, so feel free to play around with the settings! Read more about the capabilities of HDRP cameras [here](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/HDRP-Camera.html#PhysicalCamera).
+
+Finally, add a "Ros Camera Async" component to your object. Set the "Rgb Render Texture" to the render texture you created earlier, and configure the topic name, frame ID and publishing frequency as you wish:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/949a855e-c204-40e1-af5c-3213b0941001)
+
+This component tells Unity that the Camera component should render to the texture you created. Running the simulator, you should see that the render texture is populated with an image from the perspective of the camera:
+
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/3b2e9b5f-3652-4ee4-bdea-76aa36e3f8ac)
+
+This component will also publish the image contents of the render texture onto the ROS network as [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages.
+
+
 ## Depth Camera
+The Depth Camera script works similarly to the RGB Camera. Again, we need to create a new render texture to hold the depth image data. This texture will store the "eye space depth" as float32 values, in meters. Therefore, we need to set the format of the render texture to "R32_SFloat", a single-channel, 32-bit signed float texture:
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/835c32b4-1116-46ff-ae51-90fb2d762d9e)
 
+Add the "Ros Depth Camera Async" component to your camera game object. Set the "Depth Render Texture" to your newly created single-channel render texture and start the simulator. If your scene has any solid geometry in it, you should see the render texture now populated with a depth image:
 
+![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/99abdb58-c46f-44da-9745-7f13274a9f20)
 
+Behind the scenes, this script sets up a [Custom Pass Volume](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@10.5/manual/Custom-Pass-Volume-Workflow.html) with a "custom pass" that renders a depth texture from the perspective of the camera into the "color buffer" of the render texture we created. This color buffer is read out from the GPU by the custom script, and published onto the ROS network as [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages.
