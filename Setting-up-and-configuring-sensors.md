@@ -83,6 +83,9 @@ To publish camera info (used for depth clouds, rectification, visualization), ad
 
 This script extracts camera parameters and publishes [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages.
 
+## Clock
+To keep track of and inform ROS about the simulation time, add a "ROS Clock" component to some object in the scene. This will publish the unity simulation time onto the clock topic. By setting `use_sim_time` to `true` when launching your ROS nodes, they will use this time instead of the system time.
+
 ## Visualizing the sensor data in RViz
 We can now visualize the sensor data published by the simulator in RViz. For RViz to correctly interpret the data being published by the simulator, a description of the robot and its links is required. This is usually provided by writing a URDF file and using `robot_state_publisher` to publish the robot description. Read more about how to do this [here](https://docs.ros.org/en/iron/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher.html).
 
