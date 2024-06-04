@@ -48,6 +48,7 @@ First, add a new empty game object to your USV. This will be the geometric posit
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/a3e69f7e-43a8-49d7-9f27-378fa335a899)
 
 As mentioned, we need to configure this camera to render to a RenderTexture. Create a new RenderTexture somewhere in your project. This asset will store the RGB images captured by the sensor camera. For simplicity, we can use the default RenderTexture settings (256x256, 32-bit RGBA):
+
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/967a34c0-d7ac-4c8c-8897-2c11f0e59f22)
 
 
