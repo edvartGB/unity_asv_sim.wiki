@@ -15,11 +15,6 @@ Your scene should now contain a beautiful, vast ocean:
   <img src="https://github.com/edvart-ros/unity_asv_sim/assets/94528774/5f887bf3-b919-4b3c-9163-cff1af88c447" />
 </p>
 
-Add a Mesh Collider to the object, assign the physics mesh to it and enable Gizmos to visualize it in Unity:
-
-![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/b3f46746-c315-4629-adbb-ff0bc6951cb6)
-
-
 
 
 Customize the ocean by changing the colors, distant wind speed etc. It's a good idea to turn the distant wind speed down.
