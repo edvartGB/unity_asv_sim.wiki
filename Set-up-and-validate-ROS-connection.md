@@ -1,3 +1,5 @@
+For this tutorial, you can use the provided Demo Scene, which is pre-configured with some sensors.
+
 The Unity-ROS connection can be configured by opening  `Robotics -> ROS Settings` in the Unity Editor:
 
 ![image](https://github.com/edvart-ros/unity_asv_sim/assets/94528774/0d8c92ea-d878-4bbd-8845-ee5f0c4cc39c)
